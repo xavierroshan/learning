@@ -1,0 +1,116 @@
+{
+  "coworkUserFilesPath": "/Users/roshanxavier/Claude",
+  "preferences": {
+    "coworkBrowserToolsEnabled": false,
+    "coworkPreferredBrowser": "built_in",
+    "launchPreviewPersistedWorkspaces": [],
+    "launchPreviewSessionScopedSessions": [],
+    "localAgentModeTrustedFolders": [
+      "/Users/roshanxavier/lululemon",
+      "/Users/roshanxavier/Claude/design"
+    ],
+    "coworkLegacyRootGrantsPruned": true,
+    "coworkScheduledTasksEnabled": true,
+    "orgWorkAcrossAppsDisabled": false,
+    "ccdScheduledTasksEnabled": true,
+    "sidebarMode": "chat",
+    "bypassPermissionsGateByAccount": {
+      "e5fd197c-bf54-4139-8ac7-1a67653e042e": true
+    },
+    "coworkWebSearchEnabled": true,
+    "coworkModelAutoFallbackByAccount": {
+      "e5fd197c-bf54-4139-8ac7-1a67653e042e": true
+    },
+    "remoteToolsDeviceName": "aca2174lt200899-local",
+    "epitaxyPrefs": {
+      "dframe-group-scopes": {},
+      "dframe-local-slice": {
+        "pinnedOrder": [],
+        "homeProjectsPinnedOrder": []
+      },
+      "dframe-code-sections": {
+        "e5fd197c-bf54-4139-8ac7-1a67653e042e/1015816c-f58f-4909-a196-a93d20b49dda": {
+          "sections": [
+            {
+              "id": "pinned",
+              "kind": "pinned",
+              "v": 2,
+              "name": "",
+              "order": 0,
+              "sortBy": "recency",
+              "ascending": false,
+              "show": {
+                "metadata": false,
+                "emptyGroups": false,
+                "sideChats": false,
+                "slack": true
+              },
+              "collapsed": false,
+              "shown": true
+            },
+            {
+              "id": "routines",
+              "kind": "routines",
+              "v": 2,
+              "name": "",
+              "order": 1,
+              "sortBy": "recency",
+              "ascending": false,
+              "show": {
+                "metadata": false,
+                "emptyGroups": false,
+                "sideChats": false,
+                "slack": true
+              },
+              "collapsed": true,
+              "shown": false
+            },
+            {
+              "id": "sessions",
+              "kind": "sessions",
+              "v": 2,
+              "name": "",
+              "order": 2,
+              "sortBy": "recency",
+              "ascending": false,
+              "show": {
+                "metadata": false,
+                "emptyGroups": false,
+                "sideChats": false,
+                "slack": true
+              },
+              "collapsed": false,
+              "shown": true
+            }
+          ],
+          "migratedFrom": 1,
+          "prefsSeeded": true
+        }
+      },
+      "starred-local-code-sessions": [],
+      "starred-local-routines": [],
+      "starred-session-groups": [],
+      "starred-cowork-spaces": [],
+      "epitaxy-terminal-cursor-blink": true,
+      "epitaxy-terminal-copy-on-select": true,
+      "epitaxy-terminal-scrollback": 1000,
+      "epitaxy-transcript-links-in-preview": true,
+      "epitaxy-transcript-links-chooser-seen": true,
+      "epitaxy-files-tree-width": 160,
+      "epitaxy-auto-default-notice-seen.e5fd197c-bf54-4139-8ac7-1a67653e042e": true,
+      "desktop-frame.paneStore.v1": {
+        "state": {
+          "extraPanesByMode": {},
+          "colWeightsByMode": {},
+          "rowSplit": 0.5,
+          "draftNonce": 0,
+          "lastPrimaryCodeSession": null
+        },
+        "version": 4
+      },
+      "ultrathinkAvailable.claude-sonnet-5-5.e5fd197c-bf54-4139-8ac7-1a67653e042e": false,
+      "epitaxy-auto-mode-denial-count.e5fd197c-bf54-4139-8ac7-1a67653e042e": 1
+    },
+    "coworkHipaaRestricted": false
+  }
+}

@@ -1,0 +1,64 @@
+                 YOUR LAPTOP                              CLUSTER
+          ┌──────────────────────┐
+browser ─►│ :8080 kubectl tunnel │──┐          Service istio-ingressgateway (istio-system)
+          └──────────────────────┘  │          type LoadBalancer
+                                    │          ┌──────────────────────────────────────────┐
+   [cloud: browser ─► EXTERNAL-IP:80 ─►]───────│ port 80    → targetPort 8080  (HTTP)      │
+                                               │ port 443   → targetPort 8443  (HTTPS)     │
+                                               │ port 15021 → targetPort 15021 (health)    │
+                                               │ nodePorts 3xxxx assigned automatically    │
+                                               └────────────────────┬─────────────────────┘
+                                                                    │ to pod 10.244.1.7
+                              ┌─────────────────────────────────────▼──────────────────────┐
+                              │  GATEWAY POD  (istio-system, label istio: ingressgateway)   │
+   ROLE 1: FRONT DOOR         │  one container: istio-proxy  (pilot-agent + Envoy)          │
+                              │                                                             │
+                              │  Envoy listeners:                                           │
+                              │    :8080  HTTP   ◄── Gateway "number: 80" → Svc 80 → 8080   │
+                              │    :8443  HTTPS  (no Gateway server for it here, so idle)   │
+                              │    :15021 health check  (readiness probe hits this)         │
+                              │    :15090 Prometheus metrics                                │
+                              │    :15000 admin (localhost only)                            │
+                              │    :15020 agent health/metrics                              │
+                              │                                                             │
+                              │  Route table "http.80"  ◄── VirtualService "bookinfo"       │
+                              │    /productpage, /static, /login, /logout, /api/v1/products │
+                              │      → cluster outbound|9080||productpage.bookinfo.svc...   │
+                              │    anything else → 404                                      │
+                              └────────────────────────────┬────────────────────────────────┘
+                                                           │ mTLS to 10.244.2.3:9080
+                                                           │ (cert identity: istio-ingressgateway SA)
+                                     Service productpage: port 9080 → targetPort 9080
+                                                           │
+             ┌─────────────────────────────────────────────▼──────────────────────────────┐
+             │  PRODUCTPAGE POD  (bookinfo, labels app: productpage, version: v1)          │
+   ROLE 2:   │  containers: productpage (Python)  +  istio-proxy (pilot-agent + Envoy)      │
+   SIDECAR   │  init container istio-init already ran: iptables redirects installed        │
+             │                                                                              │
+             │   ───── INBOUND ─────                                                        │
+             │   packet arrives at pod IP :9080                                             │
+             │     │ iptables REDIRECT                                                      │
+             │     ▼                                                                        │
+             │   ┌──────────────────────┐                     ┌────────────────────────┐   │
+             │   │ Envoy (istio-proxy)  │                     │ Python app             │   │
+             │   │                      │  plain HTTP         │                        │   │
+             │   │ :15006 inbound  ─────┼────────────────────►│ listens 0.0.0.0:9080   │   │
+             │   │   terminate mTLS     │  to 127.0.0.1:9080  │ (containerPort 9080)   │   │
+             │   │   PeerAuthentication │                     │                        │   │
+             │   │   AuthorizationPolicy│                     │ app calls              │   │
+             │   │                      │                     │  details:9080          │   │
+             │   │ :15001 outbound ◄────┼─────────────────────┤  reviews:9080          │   │
+             │   │   VirtualService     │  iptables REDIRECT  │                        │   │
+             │   │   DestinationRule    │  of outbound calls  └────────────────────────┘   │
+             │   │   start mTLS         │                                                   │
+             │   │                      │                                                   │
+             │   │ :15021 health check  │   (readiness probe → istio-proxy ready → 2/2)     │
+             │   │ :15090 metrics       │                                                   │
+             │   │ :15020 agent         │                                                   │
+             │   │ :15000 admin (local) │                                                   │
+             │   └──────────┬───────────┘                                                   │
+             └──────────────┼───────────────────────────────────────────────────────────────┘
+                            │ mTLS to details pod :9080     (cert identity: bookinfo-productpage SA)
+                            │ mTLS to reviews  pod :9080    (90/10 → v1 or v2, LEAST_REQUEST)
+                            ▼
+                   each target pod: same layout, inbound :15006 → app 127.0.0.1:9080
